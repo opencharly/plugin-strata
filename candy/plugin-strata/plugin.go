@@ -35,14 +35,12 @@ func NewProvider() pb.ProviderServer { return &provider{} }
 // (resolve(ClassCommand,"strata") -> Invoke(OpRun)) — plus this plugin's OWN self-contained CUE
 // schema (schema/strata.cue) served over Describe: there is NO schema-less plugin.
 func NewMeta() pb.PluginMetaServer {
-	// The argument is the plugin's OWN CalVer, and the parameter is named `calver` for that reason --
-	// every in-org plugin passes one ("2026.181.0001", "2026.243.0001", ...), and this file first shipped
-	// a semver ("0.1.0"), which is the wrong KIND of string for the field. `2026.289.0001` is the shape
-	// the org mints (YYYY.DDD.HHMM) with the `.0001` placeholder time several plugins already use, and
-	// the day-of-year is this work's own date (2026-10-16 -> 289). The tag-on-merge process advances it.
-	return sdk.NewMeta("2026.289.0001",
+	// The release this plugin serves is DERIVED (sdk/version.go) from the ref the builder resolved,
+	// never a hand-kept literal.
+	return sdk.NewMeta(
 		[]sdk.ProvidedCapability{{Class: "command", Word: "strata"}},
-		schemaFS)
+		schemaFS,
+	)
 }
 
 // CliMain is the CLI entrypoint (the out-of-process placement AND the shared entry). The command

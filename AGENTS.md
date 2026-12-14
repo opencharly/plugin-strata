@@ -51,7 +51,7 @@ cd candy/plugin-strata
 go build ./... && go vet ./... && gofmt -l . && go test ./...
 ```
 
-Those four are the module CI in `.github/workflows/ci.yml`, and they are the gate for this half.
+Those four are the checks the required review's `go` job runs on this module, and they are the gate for this half.
 On a host with a capped or small root filesystem, point the Go caches at a roomy filesystem first
 (`GOCACHE`, `GOTMPDIR`) — a cold Go build cache on a full root disk fails in ways that look like tool
 bugs. The R10 gate for the plugin itself is a disposable bed composing a builtin **and** this external
